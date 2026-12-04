@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Hent eksterne filer hvis de mangler
+        run: bash verktoy/hent-eksterne.sh --hvis-mangler
       - run: pip install -r requirements.txt
       - name: Valider, kryssjekk, bygg og SHACL
         run: python -m katalog alle

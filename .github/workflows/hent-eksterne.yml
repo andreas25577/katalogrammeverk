@@ -1,0 +1,40 @@
+# Henter Digdirs SHACL-regler og spesifikasjoner og Smudi inn i repoet (verktoy/hent-eksterne.sh).
+# - Ved push: bare hvis filene mangler (f.eks. i et nytt repo).
+# - Manuelt (Actions → Hent eksterne filer → Run workflow): henter alt på nytt, f.eks. etter at versjonene er endret.
+name: Hent eksterne filer
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verktøy for spesifikasjonene
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q pandoc
+          npm install -g asciidoctor
+      - name: Hent
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            bash verktoy/hent-eksterne.sh
+          else
+            bash verktoy/hent-eksterne.sh --hvis-mangler
+          fi
+      - name: Commit endringer
+        run: |
+          git add -A shacl docs/standarder nettside/tema/smudi
+          if git diff --cached --quiet; then echo "Ingen endringer."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Hent eksterne filer (Digdir og Smudi)"
+          git push

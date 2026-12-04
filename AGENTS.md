@@ -34,6 +34,7 @@ Bruk alltid disse. Ikke lag egne varianter.
 
 ```bash
 make installer   # avhengigheter (Python 3.11+)
+make hent        # Digdirs SHACL-regler og spesifikasjoner + Smudi (hvis de mangler eller skal oppdateres)
 make alle        # valider → kryssjekk → bygg → SHACL. Det CI kjører. Må gi «0 feil».
 make test        # enhetstester
 make vis         # bygg og vis nettsiden på http://localhost:8000
@@ -78,7 +79,8 @@ Se `docs/arkitektur.md` for detaljer og `docs/plan.md` for fasene videre.
 
 **Ikke gjør:**
 - Ikke endre `base_uri` eller URI-mønstrene i `konfig.py` uten en ADR. Publiserte URI-er skal være varige.
-- Ikke rediger filene i `shacl/` eller `nettside/tema/smudi/smudi.css`. De er kopier fra Digdir og Smudi.
+- Ikke rediger filene i `shacl/`, `docs/standarder/*-ap-no*.md` eller `nettside/tema/smudi/` (unntatt `tema.css`).
+  De hentes av `verktoy/hent-eksterne.sh`, der versjonene er låst.
 - Ikke slå av, hopp over eller svekk kontroller for å få bygget grønt. Rett innholdet eller koden.
 - Ikke legg til avhengigheter (Python-pakker, JS-biblioteker, CDN-er) uten en ADR. Nettsiden skal være ren HTML/JS uten byggesteg.
 - Ikke innfør en arbeidsflyt for godkjenning av begrepsstatus. Den er ikke bestemt (ADR 0005).

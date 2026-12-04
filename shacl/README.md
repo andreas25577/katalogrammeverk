@@ -1,6 +1,7 @@
 # SHACL-regler
 
-Kopier av Digdirs valideringsregler. **Ikke rediger filene**; hent nye versjoner fra kildene ved behov.
+Kopier av Digdirs valideringsregler. **Ikke rediger filene.** De hentes av `verktoy/hent-eksterne.sh` (`make hent`),
+der commit-ene er låst. Workflowen «Hent eksterne filer» gjør det samme på GitHub.
 Lisens CC BY 4.0, Digitaliseringsdirektoratet.
 
 | Fil | Kilde |

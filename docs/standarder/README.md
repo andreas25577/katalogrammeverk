@@ -9,5 +9,5 @@ De er store (30–40 000 tokens hver), så legg bare ved den du trenger.
 | [xkos-ap-no.md](xkos-ap-no.md) | Kodeverk (`metaskjema/kodeverk.yaml`) |
 | [modelldcat-ap-no.md](modelldcat-ap-no.md) | Informasjonsmodeller (`metaskjema/informasjonsmodell-profil.yaml`) |
 
-Oppdatering: klon Digdirs repo for spesifikasjonen, konverter AsciiDoc → DocBook med `asciidoctor -b docbook5`
-og videre til GitHub-Markdown med `pandoc`. Oppdater også SHACL-filene i `shacl/` fra samme repo.
+Filene hentes og konverteres av `verktoy/hent-eksterne.sh` (`make hent`, krever asciidoctor og pandoc),
+sammen med SHACL-reglene. Commit-ene er låst i skriptet.

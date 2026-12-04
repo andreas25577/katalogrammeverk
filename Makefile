@@ -1,7 +1,10 @@
 # Felles kommandoer. Agenter og CI skal bruke disse, ikke egne varianter.
 PY ?= python3
 
-.PHONY: installer valider kryssjekk bygg shacl alle test vis rydd
+.PHONY: hent installer valider kryssjekk bygg shacl alle test vis rydd
+
+hent:       ## Hent Digdirs SHACL/spesifikasjoner og Smudi (låste versjoner)
+	bash verktoy/hent-eksterne.sh
 
 installer:  ## Installer avhengigheter
 	$(PY) -m pip install -r requirements.txt
