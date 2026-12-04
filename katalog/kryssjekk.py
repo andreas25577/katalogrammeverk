@@ -46,6 +46,9 @@ def _begrepsreferanser(innhold: Innhold) -> list[Funn]:
                         funn.append(feil("referanse", samling["_fil"], f"begrep '{b['id']}': {felt} '{ref}' finnes ikke"))
                     if ref == b["id"]:
                         funn.append(feil("referanse", samling["_fil"], f"begrep '{b['id']}' peker på seg selv i {felt}"))
+            for rel in b.get("assosiativ") or []:
+                if rel["til"] not in ider:
+                    funn.append(feil("referanse", samling["_fil"], f"begrep '{b['id']}': assosiativ relasjon til '{rel['til']}', som ikke finnes"))
     return funn
 
 
@@ -139,6 +142,7 @@ def _ubrukte_begreper(innhold: Innhold) -> list[Funn]:
     for b in innhold.alle_begreper():
         for felt in ("overordnet", "del_av", "relatert"):
             brukt.update(b.get(felt) or [])
+        brukt.update(r["til"] for r in b.get("assosiativ") or [])
     for k in innhold.kodeverk:
         brukt.add(k.get("dekker_begrep"))
         brukt.update(c.get("begrep") for c in k.get("koder", []))

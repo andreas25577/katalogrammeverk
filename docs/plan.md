@@ -10,7 +10,8 @@ Repoet skal kunne videreutvikles med agentisk KI, og hentes inn i en virksomhets
 2. **Kilden er YAML og LinkML i Git.** Alt annet (Turtle, nettside, JSON) genereres og sjekkes inn ingen steder.
 3. **Digdirs spesifikasjoner og SHACL-regler er fasit.** Pipelinen kontrollerer mot dem ved hver endring.
 4. **Alt som varierer ligger i `konfig.yaml`**: URI-base, utgiver, kontaktpunkt, innholdsmappe og tema.
-5. **Enkelt å forstå for både mennesker og agenter**: tydelige konvensjoner, én kommando per steg, beslutninger skrevet ned.
+5. **Speil Digdir og data.norge.** Publiserte filer inneholder bare det spesifikasjonene beskriver (ADR 0009).
+6. **Enkelt å forstå for både mennesker og agenter**: tydelige konvensjoner, én kommando per steg, beslutninger skrevet ned.
 
 ## Faser
 
@@ -30,7 +31,8 @@ men at det gjenstår forbedringer (se under).
 ## Neste steg, i foreslått rekkefølge
 
 ### Fase 1–3: utfylling
-- [ ] Begrep: assosiative relasjoner med rolle (`skosno:AssociativeConceptRelation`), `dct:isReplacedBy`, målgruppe for definisjon.
+- [x] Begrep: assosiative relasjoner med rolle (`skosno:AssociativeConceptRelation`).
+- [ ] Begrep: `dct:isReplacedBy`, målgruppe for definisjon.
 - [ ] Begrep: fagområde som kodet verdi, ikke bare tekst.
 - [ ] Kodeverk: klassifikasjonsnivåer (`xkos:ClassificationLevel`) og versjoner/endringer.
 - [ ] Modell: moduler (`modelldcatno:Module`), begrensningsregler (`Or`/`Xor`), roller.

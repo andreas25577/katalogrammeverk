@@ -20,6 +20,9 @@ begreper:
       tekst: {nb: person som har levert søknad om fiskekort}
       forhold_til_kilde: egendefinert
     overordnet: [person]
+    assosiativ:
+      - til: soknad
+        rolle: {nb: leverer, nn: leverer}
     status: gjeldende
     begrepseier: Seksjon for fiskekort
 
@@ -29,7 +32,9 @@ begreper:
     definisjon:
       tekst: {nb: henvendelse der en søker ber om å få utstedt fiskekort}
       forhold_til_kilde: egendefinert
-    relatert: [soker, fiskekort]
+    assosiativ:
+      - til: fiskekort
+        rolle: {nb: gjelder, nn: gjeld}
     status: gjeldende
     begrepseier: Seksjon for fiskekort
 
@@ -39,7 +44,10 @@ begreper:
       tekst: {nb: tillatelse til å fiske i bestemte fiskevann i en avgrenset periode}
       forhold_til_kilde: egendefinert
     merknad: {nb: Fiskekortet er personlig og kan ikke overdras.}
-    relatert: [fiskevann, korttype]
+    relatert: [korttype]
+    assosiativ:
+      - til: fiskevann
+        rolle: {nb: gjelder, nn: gjeld}
     status: gjeldende
     begrepseier: Seksjon for fiskekort
 

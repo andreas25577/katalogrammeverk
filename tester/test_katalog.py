@@ -110,3 +110,16 @@ def test_modellniva_som_dct_type(innhold, konfig):
     ttl = modeller_til_rdf(innhold, konfig).serialize(format="turtle")
     assert "information-model-type#conceptual-model" in ttl
     assert "information-model-type#logical-model" in ttl
+
+
+def test_begrepseier_publiseres_ikke(innhold, konfig):
+    """ADR 0009: bare egenskaper fra SKOS-AP-NO i Turtle; begrepseier vises bare på nettsiden."""
+    ttl = begreper_til_rdf(innhold, konfig).serialize(format="turtle")
+    assert "begrepseier" not in ttl
+    assert "Seksjon for fiskekort" not in ttl
+
+
+def test_assosiativ_relasjon_med_rolle(innhold, konfig):
+    ttl = begreper_til_rdf(innhold, konfig).serialize(format="turtle")
+    assert "AssociativeConceptRelation" in ttl
+    assert '"leverer"@nb' in ttl

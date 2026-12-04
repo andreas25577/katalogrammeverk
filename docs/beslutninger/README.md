@@ -13,3 +13,5 @@ skriv en ny som erstatter den gamle.
 | 0005 | [Begrepsstatus uten fastsatt arbeidsflyt](0005-status-uten-arbeidsflyt.md) | vedtatt |
 | 0006 | [SHACL-kontroll med typer for eksterne ressurser](0006-shacl-lukket-verden.md) | vedtatt |
 | 0007 | [Hjemmel kommer i en senere fase](0007-hjemmel-senere.md) | vedtatt |
+| 0008 | [Konseptuelle modeller utledes fra begrepene](0008-konseptuell-modell-fra-begreper.md) | forkastet |
+| 0009 | [Rammeverket speiler Digdir og data.norge](0009-speile-digdir.md) | vedtatt |

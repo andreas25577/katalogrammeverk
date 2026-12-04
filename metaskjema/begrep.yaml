@@ -77,10 +77,10 @@ classes:
           Begrepets status. Hvordan status endres og godkjennes er IKKE bestemt
           (se docs/beslutninger/0005-status-uten-arbeidsflyt.md).
       begrepseier:
-        slot_uri: kr:begrepseier
         description: >-
-          Intern eier av begrepet (enhet eller rolle). Utvidelse av SKOS-AP-NO;
-          ansvarlig virksomhet (dct:publisher) settes fra konfig.yaml.
+          Intern eier av begrepet (enhet eller rolle). Finnes ikke i SKOS-AP-NO, og vises derfor
+          bare på nettsiden; den tas ikke med i Turtle-filene (ADR 0009). Ansvarlig virksomhet
+          (dct:publisher) settes fra konfig.yaml.
       gyldig_fra:
         slot_uri: euvoc:startDate
         range: date
@@ -99,9 +99,32 @@ classes:
         slot_uri: skos:related
         description: Assosiativt relaterte begreper (id).
         multivalued: true
+      assosiativ:
+        slot_uri: skosno:isFromConceptIn
+        description: >-
+          Assosiative relasjoner med relasjonsrolle, f.eks. søker «leverer» søknad (SKOS-AP-NO,
+          skosno:AssociativeConceptRelation). Bruk relatert når relasjonen ikke trenger en rolle.
+        range: AssosiativRelasjon
+        multivalued: true
+        inlined_as_list: true
       erstatter:
         slot_uri: dct:replaces
         multivalued: true
+
+  AssosiativRelasjon:
+    class_uri: skosno:AssociativeConceptRelation
+    description: Assosiativ begrepsrelasjon med relasjonsrollen til dette begrepet overfor det andre.
+    attributes:
+      til:
+        slot_uri: skosno:hasToConcept
+        required: true
+        description: Id til begrepet relasjonen går til.
+      rolle:
+        slot_uri: skosno:relationRole
+        range: Tekst
+        inlined: true
+        required: true
+        description: Relasjonsrollen, gjerne et verb i presens («leverer», «gjelder»).
 
   Definisjon:
     class_uri: euvoc:XlNote

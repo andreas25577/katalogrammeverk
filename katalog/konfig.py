@@ -49,10 +49,6 @@ class Konfig:
     def uri_egenskap(self, modell: str, element: str, egenskap: str) -> str:
         return f"{self.base_uri}modell/{modell}/{element}/{egenskap}"
 
-    def uri_vokabular(self, term: str) -> str:
-        """Egne utvidelser, f.eks. begrepseier."""
-        return f"{self.base_uri}vokabular#{term}"
-
 
 def last_konfig(sti: Path | None = None) -> Konfig:
     sti = sti or ROT / "konfig.yaml"

@@ -11,8 +11,11 @@
        tekst: {nb: tidsrom et fiskekort gjelder for}
        forhold_til_kilde: egendefinert   # eller basert_paa_kilde / sitat_fra_kilde (da med kilde)
      del_av: [fiskekort]                  # valgfritt: overordnet, del_av, relatert, erstatter
+     assosiativ:                          # valgfritt: relasjon med rolle
+       - til: fiskekort
+         rolle: {nb: gjelder, nn: gjeld}
      status: gjeldende
-     begrepseier: Seksjon for fiskekort
+     begrepseier: Seksjon for fiskekort   # intern; vises på nettsiden, publiseres ikke
    ```
 
 4. Kjør `make alle`. Retter du feil, start med den første; senere feil følger ofte av den.

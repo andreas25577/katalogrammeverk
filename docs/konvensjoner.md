@@ -28,6 +28,7 @@ Ha samme id i filnavnet som i filen: `begreper/fiskekort.yaml` har `id: fiskekor
 | Fra | Til | Hvordan |
 |---|---|---|
 | Begrep | begrep | `overordnet`, `del_av`, `relatert`, `erstatter` (id-er) |
+| Begrep | begrep, med rolle | `assosiativ: [{til: <id>, rolle: {nb: leverer}}]` |
 | Kodeverk | begrep | `dekker_begrep: <id>` |
 | Kode | begrep | `begrep: <id>` |
 | Modell | begrep | `annotations: {begrep: "id1, id2"}` |

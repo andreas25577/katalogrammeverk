@@ -25,6 +25,11 @@
                      GitHub Actions (publiser.yml) → GitHub Pages → data.norge kan høste
 ```
 
+## Prinsipp: speile Digdir
+
+Katalogene er det Digdirs spesifikasjoner sier de er, og de publiserte filene inneholder bare det spesifikasjonene
+beskriver. Interne felt, som begrepseier, vises bare på nettsiden (ADR 0009).
+
 ## To slags innhold
 
 - **Begreper og kodeverk er data.** De ligger som YAML og valideres mot LinkML-metaskjemaene
@@ -42,7 +47,7 @@ Alt kobles til begreper med en id. Det gir en kjede som pipelinen kan kontroller
 begrep ◄── kode (dct:subject)              kodeverk ──► begrep (xkos:covers)
 begrep ◄── modellelement (dct:subject)     modellelement ──► kodeverk (verdier fra)
 begrep ◄── egenskap (dct:subject)          logisk element ──► konseptuelt element (realiserer)
-begrep ──► begrep (overordnet, del av, relatert, erstatter)
+begrep ──► begrep (overordnet, del av, assosiativ med rolle, relatert, erstatter)
 ```
 
 I `katalog.json` er alle koblingene en flat liste `relasjoner: [{fra, til, type}]` med nøkler som
@@ -60,7 +65,6 @@ Alle URI-er lages i `katalog/konfig.py` fra `base_uri`:
 | Begrepssamling | `{base_uri}begrepssamling/{id}` |
 | Kodeverk / kode | `{base_uri}kodeverk/{id}` / `{base_uri}kodeverk/{id}/{kode}` |
 | Modell / element / egenskap | `{base_uri}modell/{navn}` / `…/{element}` / `…/{element}/{egenskap}` |
-| Egne utvidelser | `{base_uri}vokabular#{term}` (f.eks. `begrepseier`) |
 
 Bygget lager små videresendingssider under `_bygg/side/id/…`, slik at URI-ene kan åpnes i nettleser så lenge
 `base_uri` peker på Pages-adressen. Når endelig URI-base er bestemt, settes den i `konfig.yaml` og en

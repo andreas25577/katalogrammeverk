@@ -54,7 +54,6 @@ def _ny_graf(konfig: Konfig) -> Graph:
         "modelldcatno": MODELLDCATNO, "vcard": VCARD, "xsd": XSD, "owl": OWL, "rdfs": RDFS, "uneskos": UNESKOS,
     }.items():
         g.bind(prefiks, ns)
-    g.bind("kr", Namespace(konfig.uri_vokabular("")))
     g.bind("foaf", FOAF)
     utgiver = URIRef(konfig.utgiver_uri)
     g.add((utgiver, RDF.type, FOAF.Agent))
@@ -125,8 +124,7 @@ def begreper_til_rdf(innhold: Innhold, konfig: Konfig) -> Graph:
             if b.get("status"):
                 status = URIRef("http://publications.europa.eu/resource/authority/concept-status/" + STATUS[b["status"]])
                 g.add((c, EUVOC.status, status))
-            if b.get("begrepseier"):
-                g.add((c, URIRef(konfig.uri_vokabular("begrepseier")), Literal(b["begrepseier"], lang="nb")))
+            # begrepseier er ikke med i SKOS-AP-NO og publiseres ikke (ADR 0009).
             if b.get("gyldig_fra"):
                 g.add((c, EUVOC.startDate, Literal(str(b["gyldig_fra"]), datatype=XSD.date)))
             if b.get("gyldig_til"):
@@ -142,6 +140,12 @@ def begreper_til_rdf(innhold: Innhold, konfig: Konfig) -> Graph:
                 g.add((c, SKOSNO.hasPartitiveConceptRelation, rel))
                 g.add((rel, RDF.type, SKOSNO.PartitiveConceptRelation))
                 g.add((rel, SKOSNO.hasComprehensiveConcept, URIRef(konfig.uri_begrep(ref))))
+            for rel in b.get("assosiativ") or []:
+                r = BNode()
+                g.add((c, SKOSNO.isFromConceptIn, r))
+                g.add((r, RDF.type, SKOSNO.AssociativeConceptRelation))
+                g.add((r, SKOSNO.hasToConcept, URIRef(konfig.uri_begrep(rel["til"]))))
+                _tekst(g, r, SKOSNO.relationRole, rel.get("rolle"))
             for ref in b.get("relatert") or []:
                 g.add((c, SKOS.related, URIRef(konfig.uri_begrep(ref))))
             for ref in b.get("erstatter") or []:

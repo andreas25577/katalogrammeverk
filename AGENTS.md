@@ -78,6 +78,9 @@ Se `docs/arkitektur.md` for detaljer og `docs/plan.md` for fasene videre.
 - Si fra i pull requesten hvis du er usikker på en tolkning av en spesifikasjon.
 
 **Ikke gjør:**
+- Ikke legg egne klasser eller egenskaper i de publiserte Turtle-filene. De skal bare inneholde det som står i
+  Digdirs spesifikasjoner. Interne felt (som begrepseier) vises bare på nettsiden (ADR 0009).
+- Ikke lag egne strukturer som spesifikasjonene ikke har, f.eks. konseptuelle modeller utledet fra begreper (ADR 0008).
 - Ikke endre `base_uri` eller URI-mønstrene i `konfig.py` uten en ADR. Publiserte URI-er skal være varige.
 - Ikke rediger filene i `shacl/`, `docs/standarder/*-ap-no*.md` eller `nettside/tema/smudi/` (unntatt `tema.css`).
   De hentes av `verktoy/hent-eksterne.sh`, der versjonene er låst.

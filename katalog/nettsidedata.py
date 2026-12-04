@@ -43,6 +43,9 @@ def lag_nettsidedata(innhold: Innhold, konfig: Konfig) -> dict:
                 "gyldig_fra": str(b["gyldig_fra"]) if b.get("gyldig_fra") else None,
                 "gyldig_til": str(b["gyldig_til"]) if b.get("gyldig_til") else None,
             })
+            for rel in b.get("assosiativ") or []:
+                kanter.append({**_kant(f"begrep:{b['id']}", f"begrep:{rel['til']}", "assosiativ"),
+                               "rolle": (rel.get("rolle") or {}).get("nb", "")})
             for felt, typ in (("overordnet", "overordnet"), ("del_av", "del av"), ("relatert", "relatert"), ("erstatter", "erstatter")):
                 for ref in b.get(felt) or []:
                     kanter.append(_kant(f"begrep:{b['id']}", f"begrep:{ref}", typ))

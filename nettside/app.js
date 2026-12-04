@@ -205,6 +205,12 @@
       ["Erstatter", rel(ut, "erstatter", "ut")], ["Erstattet av", rel(inn, "erstatter", "inn")]
     ].filter(function (r) { return r[1].length; });
     var brukt = inn.filter(function (r) { return r.fra.indexOf("begrep:") !== 0; });
+    // Assosiative relasjoner med rolle leses som setninger: «søker leverer søknad».
+    var assosiative = ut.filter(function (r) { return r.type === "assosiativ"; }).map(function (r) {
+      return "<li>" + esc(t(b.anbefalt_term)) + " <em>" + esc(r.rolle) + "</em> " + lenke(r.til) + "</li>";
+    }).concat(inn.filter(function (r) { return r.type === "assosiativ"; }).map(function (r) {
+      return "<li>" + lenke(r.fra) + " <em>" + esc(r.rolle) + "</em> " + esc(t(b.anbefalt_term)) + "</li>";
+    }));
 
     main.innerHTML = brodsmuler([["Begreper", "#/begreper"], [t(b.anbefalt_term)]]) +
       '<div class="tittelrad"><h1 class="ds-heading" data-size="lg">' + esc(t(b.anbefalt_term)) + "</h1>" + statusMerke(b.status) + "</div>" +
@@ -219,14 +225,16 @@
         ["Eksempel", esc(t(b.eksempel))],
         ["Kilde", esc((b.kilde || []).join(", "))],
         ["Fagområde", esc((b.fagomraade || []).join(", "))],
-        ["Begrepseier", esc(b.begrepseier)],
+        ["Begrepseier", b.begrepseier ? esc(b.begrepseier) + ' <span class="svak">(intern, publiseres ikke)</span>' : ""],
         ["Samling", samling ? esc(t(samling.tittel)) : ""],
         ["Gyldig", b.gyldig_fra || b.gyldig_til ? esc((b.gyldig_fra || "") + " – " + (b.gyldig_til || "")) : ""],
         ["URI", '<code class="uri">' + esc(b.uri) + "</code>"]
       ]) +
-      seksjon("Relasjoner til andre begreper", relasjoner.map(function (r) {
-        return '<h3 class="ds-heading" data-size="2xs">' + esc(r[0]) + "</h3>" + lenkeliste(r[1]);
-      }).join("")) +
+      seksjon("Relasjoner til andre begreper",
+        (assosiative.length ? '<h3 class="ds-heading" data-size="2xs">Assosiative</h3><ul class="liste">' + assosiative.join("") + "</ul>" : "") +
+        relasjoner.map(function (r) {
+          return '<h3 class="ds-heading" data-size="2xs">' + esc(r[0]) + "</h3>" + lenkeliste(r[1]);
+        }).join("")) +
       seksjon("Brukes i", brukt.length ? '<ul class="liste">' + brukt.map(function (r) {
         return "<li>" + lenke(r.fra) + ' <span class="svak">' + esc(r.type) + "</span></li>";
       }).join("") + "</ul>" : '<p class="ds-paragraph svak">Ingen kodeverk eller modeller peker på dette begrepet ennå.</p>') +
