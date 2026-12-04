@@ -28,7 +28,7 @@ SKOSNO = Namespace("https://data.norge.no/vocabulary/skosno#")
 REGLER = {
     "begreper.ttl": ("skos-ap-no-begrep.ttl", None, [EUVOC.status, SKOSNO.relationshipWithSource]),
     "kodeverk.ttl": ("xkos-ap-no.ttl", None, []),
-    "informasjonsmodeller.ttl": ("modelldcat-ap-no.ttl", "modelldcatno-ontologi.ttl", [DCT.subject]),
+    "informasjonsmodeller.ttl": ("modelldcat-ap-no.ttl", "modelldcatno-ontologi.ttl", [DCT.subject, DCT.type]),
 }
 
 

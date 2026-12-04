@@ -38,6 +38,7 @@ FORHOLD_TIL_KILDE = {
     "basert_paa_kilde": "derived-from-source",
     "sitat_fra_kilde": "direct-from-source",
 }
+MODELLTYPE = {"konseptuell": "conceptual-model", "logisk": "logical-model"}
 ELEMENTKLASSE = {
     "objekttype": MODELLDCATNO.ObjectType,
     "rotobjekttype": MODELLDCATNO.RootObjectType,
@@ -209,8 +210,9 @@ def modeller_til_rdf(innhold: Innhold, konfig: Konfig) -> Graph:
         g.add((mu, MODELLDCATNO.informationModelIdentifier, Literal(m["name"])))
         if m.get("version"):
             g.add((mu, OWL.versionInfo, Literal(str(m["version"]))))
-        if m.get("nivaa"):
-            g.add((mu, DCAT.keyword, Literal(f"{m['nivaa']} modell", lang="nb")))
+        if m.get("nivaa") in MODELLTYPE:
+            # Abstraksjonsnivå med Digdirs vokabular Informasjonsmodelltype (ModellDCAT-AP-NO, dct:type).
+            g.add((mu, DCT.type, URIRef("https://data.norge.no/vocabulary/information-model-type#" + MODELLTYPE[m["nivaa"]])))
         for ref in m["begreper"]:
             g.add((mu, DCT.subject, URIRef(konfig.uri_begrep(ref))))
 

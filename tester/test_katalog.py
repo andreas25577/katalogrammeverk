@@ -101,3 +101,12 @@ def test_relasjon_uten_verb_gir_advarsel(innhold):
     funn = kryssjekk(i)
     assert any(f.niva == "advarsel" and f.kontroll == "relasjonsnavn" for f in funn)
     assert not any(f.kontroll == "relasjonsnavn" for f in kryssjekk(innhold))
+
+
+def test_modellniva_som_dct_type(innhold, konfig):
+    """ModellDCAT-AP-NO: abstraksjonsnivået oppgis med dct:type fra vokabularet Informasjonsmodelltype."""
+    from katalog.rdf import modeller_til_rdf
+
+    ttl = modeller_til_rdf(innhold, konfig).serialize(format="turtle")
+    assert "information-model-type#conceptual-model" in ttl
+    assert "information-model-type#logical-model" in ttl
