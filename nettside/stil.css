@@ -87,3 +87,18 @@ code, .mono { font-family: var(--kr-font-mono); font-size: 0.9em; }
 
 .tabell-ramme { overflow-x: auto; }
 table.ds-table td, table.ds-table th { vertical-align: top; }
+
+/* Konseptkart (overordnet visning av konseptuelle modeller) */
+.konseptkart { display: block; width: 100%; height: auto; background: var(--kr-flate); border: 1px solid var(--kr-kant); border-radius: var(--kr-radius); }
+.konseptkart a { cursor: pointer; }
+.konseptkart a:hover .kk-boks { fill: var(--kr-aksent-tonet); }
+.kk-boks { fill: var(--kr-bakgrunn); stroke: var(--kr-farge-element); stroke-width: 2; }
+.kk-boks.rot { stroke-width: 3.5; }
+.kk-navn { font-weight: 600; font-size: 16px; fill: var(--kr-tekst); }
+.kk-def { font-size: 12.5px; fill: var(--kr-tekst-svak); }
+.kk-linje { stroke: var(--kr-tekst-svak); stroke-width: 1.6; fill: none; }
+.kk-pil { fill: var(--kr-tekst-svak); }
+.kk-pil.hul { fill: var(--kr-flate); stroke: var(--kr-tekst-svak); stroke-width: 1.2; }
+.kk-etikett rect { fill: var(--kr-flate); }
+.kk-etikett text { font-size: 13px; fill: var(--kr-tekst); }
+.kk-antall { font-size: 12px; fill: var(--kr-tekst-svak); font-family: var(--kr-font-mono); }

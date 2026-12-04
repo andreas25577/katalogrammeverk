@@ -100,6 +100,7 @@ def _les_modell(sti: Path) -> dict:
             egenskap = {
                 "navn": slot.name,
                 "tittel": slot.title or slot.name,
+                "har_tittel": bool(slot.title),
                 "beskrivelse": slot.description or "",
                 "range": rng,
                 "min": 1 if slot.required else 0,

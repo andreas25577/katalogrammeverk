@@ -25,7 +25,7 @@ classes:
       begrep: soker
     attributes:
       soknader:
-        title: søknader
+        title: leverer
         range: Soknad
         multivalued: true
 
@@ -36,6 +36,7 @@ classes:
       begrep: soknad
     attributes:
       gjelder:
+        title: gjelder
         range: Fiskekort
 
   Fiskekort:
@@ -44,7 +45,7 @@ classes:
       begrep: fiskekort
     attributes:
       gjelder_vann:
-        title: gjelder vann
+        title: gjelder
         range: Fiskevann
         multivalued: true
 

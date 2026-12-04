@@ -43,6 +43,8 @@ koblingene entydige og lette å kontrollere (ADR 0002).
 ## Modellnivå
 
 - **Konseptuell**: hvilke ting som finnes og hvordan de henger sammen. Assosiasjoner, få eller ingen attributter.
+  Gi hver relasjon `title` med et verb i presens («leverer», «gjelder»), slik at entitetskartet på nettsiden
+  kan leses som setninger: «Søker leverer søknad». Mangler den, gir kryssjekk en advarsel.
 - **Logisk**: attributter med typer, kardinalitet, kodelister og datatyper. Peker på den konseptuelle modellen
   med `realiserer`.
 - Elementtype settes med `annotations: {elementtype: rotobjekttype|objekttype|datatype}`. Standard er objekttype.

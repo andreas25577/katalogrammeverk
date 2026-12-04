@@ -37,6 +37,11 @@ klasse:
       standard: objekttype
 
 attributt:
+  title:
+    anbefalt_naar: {nivaa: konseptuell, er_relasjon: true}
+    beskrivelse: >-
+      Relasjoner i konseptuelle modeller bør ha title med et verb («leverer», «gjelder»),
+      slik at entitetskartet kan leses som setninger: «Søker leverer søknad».
   annotasjoner:
     begrep:
       paakrevd_naar: {nivaa: logisk}

@@ -91,3 +91,13 @@ def test_metaskjema_avviser_manglende_nynorsk(tmp_path):
     sti.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
     funn = _valider_data(sti, ROT / "metaskjema/begrep.yaml", "Begrepssamling")
     assert any("nn" in f.melding for f in funn)
+
+
+def test_relasjon_uten_verb_gir_advarsel(innhold):
+    i = copy.deepcopy(innhold)
+    konseptuell = next(m for m in i.modeller if m["nivaa"] == "konseptuell")
+    relasjon = next(eg for e in konseptuell["elementer"] for eg in e["egenskaper"] if eg.get("mal"))
+    relasjon["har_tittel"] = False
+    funn = kryssjekk(i)
+    assert any(f.niva == "advarsel" and f.kontroll == "relasjonsnavn" for f in funn)
+    assert not any(f.kontroll == "relasjonsnavn" for f in kryssjekk(innhold))

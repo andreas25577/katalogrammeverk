@@ -126,6 +126,8 @@ def _modellprofil(innhold: Innhold) -> list[Funn]:
                     funn.append(feil("referanse", fil, f"{hvor_eg}: begrep '{eg['begrep']}' finnes ikke"))
                 if m["nivaa"] == "logisk" and eg["art"] == "attributt" and not eg.get("begrep"):
                     funn.append(advarsel("kobling", fil, f"{hvor_eg} peker ikke på et begrep"))
+                if m["nivaa"] == "konseptuell" and eg.get("mal") and not eg.get("har_tittel"):
+                    funn.append(advarsel("relasjonsnavn", fil, f"{hvor_eg}: relasjonen bør ha title med et verb, f.eks. «leverer»"))
                 if eg.get("enkeltype") and eg["enkeltype"] not in PROFIL["enkeltyper"]:
                     funn.append(feil("modellprofil", fil, f"{hvor_eg}: typen '{eg['enkeltype']}' er ikke i listen over enkeltyper i profilen"))
     return funn

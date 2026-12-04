@@ -40,6 +40,7 @@ men at det gjenstår forbedringer (se under).
 ### Fase 4: visninger
 - [ ] Konsekvensanalyse: «hva berøres hvis dette begrepet endres?» (flere ledd, ikke bare naboer).
 - [ ] Avhengighetsmatrise mellom modeller.
+- [x] Entitetskart for konseptuelle modeller (entiteter og relasjoner med verb og antall, uten attributter).
 - [ ] Sammenligning av konseptuell og logisk modell side ved side.
 - [ ] Dekningsgrad: hvor stor andel av elementer og koder som er koblet til begreper.
 

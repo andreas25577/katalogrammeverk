@@ -7,7 +7,8 @@ Bruk `eksempel/informasjonsmodeller/fiskekort-konseptuell.yaml` og `fiskekort-lo
 
 1. Lag `<innhold>/informasjonsmodeller/<navn>.yaml` med `name: <navn>` og `annotations: {nivaa: konseptuell}`.
 2. Én klasse per ting, med `annotations: {begrep: <id>}`. Klassenavn i PascalCase.
-3. Sammenhenger som attributter med en klasse som `range`. Få eller ingen enkle attributter.
+3. Sammenhenger som attributter med en klasse som `range`, og `title` med et verb («leverer»).
+   Få eller ingen enkle attributter. Nettsiden viser modellen som et entitetskart med disse relasjonene.
 
 ## Logisk modell
 

@@ -326,6 +326,8 @@
         ["Versjon", esc(m.version)],
         ["URI", '<code class="uri">' + esc(m.uri) + "</code>"]
       ]) +
+      (m.nivaa === "konseptuell" ? seksjon("Oversikt", '<div id="konseptkart"></div>') : "") +
+      (m.nivaa === "konseptuell" ? '<details class="seksjon"><summary>Vis elementene som liste</summary>' : "") +
       seksjon("Modellelementer", m.elementer.map(function (e) {
         return '<div class="ds-card" style="margin-bottom:1rem"><div class="tittelrad"><h3 class="ds-heading" data-size="xs">' +
           '<a class="ds-link" href="#/modell/' + esc(navn) + "/" + esc(e.navn) + '">' + esc(e.tittel) + "</a></h3>" + merke(ELEMENTTYPE[e.type] || e.type) +
@@ -333,7 +335,14 @@
           (e.beskrivelse ? '<p class="ds-paragraph svak">' + esc(e.beskrivelse) + "</p>" : "") +
           (e.kodeverk ? '<p class="ds-paragraph">Verdier fra ' + lenke("kodeverk:" + e.kodeverk) + "</p>" : "") +
           egenskapTabell(m, e) + "</div>";
-      }).join(""));
+      }).join("")) + (m.nivaa === "konseptuell" ? "</details>" : "");
+    if (m.nivaa === "konseptuell") {
+      KonseptKart.tegn(document.getElementById("konseptkart"), m, {
+        begrep: begrep,
+        tekst: t,
+        lenke: function (modellnavn, element) { return "#/modell/" + modellnavn + "/" + element; }
+      });
+    }
   }
 
   function visElement(navn, elementnavn) {
