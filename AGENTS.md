@@ -60,7 +60,7 @@ metaskjema/*.yaml ──┐     │
 <innhold>/**.yaml ──┼─► katalog/ (Python) ─► _bygg/side/ ─► GitHub Pages
 shacl/*.ttl ────────┘     1 valider.py           rdf/*.ttl        (Turtle → data.norge)
                           2 kryssjekk.py         data/katalog.json
-                          3 rdf.py + nettsidedata.py
+                          3 rdf.py + generer.py + nettsidedata.py
                           4 shacl.py
 nettside/ (HTML/JS + tema) ─────────────────────► kopieres inn i _bygg/side/
 ```

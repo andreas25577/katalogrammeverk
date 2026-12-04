@@ -2,7 +2,7 @@
 
   valider    Steg 1: innholdet mot metaskjemaene, og lint av informasjonsmodellene
   kryssjekk  Steg 2: referanser og modellprofil
-  bygg       Steg 3: Turtle-filer, katalog.json og nettsiden i _bygg/side/
+  bygg       Steg 3: Turtle-filer, genererte filer fra logiske modeller, katalog.json og nettsiden i _bygg/side/
   shacl      Steg 4: de genererte Turtle-filene mot Digdirs SHACL-regler
   alle       Alle stegene i rekkefølge (det CI kjører)
 
@@ -38,7 +38,12 @@ def _bygg(konfig, innhold) -> None:
     kodeverk_til_rdf(innhold, konfig).serialize(rdf_mappe / "kodeverk.ttl", format="turtle")
     modeller_til_rdf(innhold, konfig).serialize(rdf_mappe / "informasjonsmodeller.ttl", format="turtle")
 
+    from .generer import generer
+    nedlastinger = generer(innhold, konfig, BYGG / "generert")
+
     data = lag_nettsidedata(innhold, konfig)
+    for m in data["modeller"]:
+        m["nedlastinger"] = nedlastinger.get(m["name"], [])
     (BYGG / "data").mkdir()
     (BYGG / "data" / "katalog.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 

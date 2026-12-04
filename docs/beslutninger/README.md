@@ -15,3 +15,4 @@ skriv en ny som erstatter den gamle.
 | 0007 | [Hjemmel kommer i en senere fase](0007-hjemmel-senere.md) | vedtatt |
 | 0008 | [Konseptuelle modeller utledes fra begrepene](0008-konseptuell-modell-fra-begreper.md) | forkastet |
 | 0009 | [Rammeverket speiler Digdir og data.norge](0009-speile-digdir.md) | vedtatt |
+| 0010 | [Genererte filer fra logiske modeller](0010-genererte-filer.md) | vedtatt |

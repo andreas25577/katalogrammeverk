@@ -15,12 +15,13 @@
    1 valider.py     innhold mot metaskjema, lint av modeller (LinkML)
    2 kryssjekk.py   id-er, referanser, modellprofil
    3 rdf.py         Turtle etter SKOS-AP-NO-Begrep, XKOS-AP-NO, ModellDCAT-AP-NO
+     generer.py     JSON Schema, SQL, Excel-mal og SHACL fra hver logisk modell
      nettsidedata.py  katalog.json med alt innhold og alle relasjoner
    4 shacl.py       Turtle mot Digdirs SHACL-regler (shacl/)
                                                 │
                                                 ▼
    _bygg/side/   index.html, app.js, graf.js, stil.css, tema/ (fra nettside/)
-                 data/katalog.json, rdf/*.ttl, id/** (videresendinger fra URI-er)
+                 data/katalog.json, rdf/*.ttl, generert/<modell>/*, id/** (videresendinger)
                                                 │
                      GitHub Actions (publiser.yml) → GitHub Pages → data.norge kan høste
 ```
@@ -82,3 +83,10 @@ Bytte av tema betyr å lage en ny mappe med de samme variablene (ADR 0003).
 SHACL-reglene forventer at ting vi peker på (EU-statusverdier, begreper fra en modell) er typet i samme graf.
 `shacl.py` legger til disse typene i en kopi under kontrollen og rapporterer bare funn på våre egne ressurser,
 slik at de publiserte filene ikke gjentar beskrivelser av ting som er definert andre steder (ADR 0006).
+
+## Genererte filer
+
+For hver logisk modell lager `katalog/generer.py` filer med LinkML sine generatorer: LinkML med kodeverdier,
+JSON Schema, SQL, Excel-mal og SHACL for data. Kodelistene fylles inn fra kodeverkene først, ellers ville
+generatorene sett dem som vanlig tekst. Filene lenkes fra modellsiden og er ikke en del av katalogen (ADR 0010).
+Nye formater legges til i `FILER` og `generer()` i samme fil.

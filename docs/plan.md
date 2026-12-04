@@ -46,6 +46,13 @@ men at det gjenstår forbedringer (se under).
 - [ ] Sammenligning av konseptuell og logisk modell side ved side.
 - [ ] Dekningsgrad: hvor stor andel av elementer og koder som er koblet til begreper.
 
+### Kodegenerering (ADR 0010)
+- [x] Kodelister fylles fra kodeverket før generering.
+- [x] JSON Schema, SQL, Excel-mal og SHACL per logisk modell, lenket fra modellsiden.
+- [ ] Sammenligne generert SQL med en eksisterende database (samsvarssjekk).
+- [ ] Klassediagram for logiske modeller uten eksterne biblioteker.
+- [ ] Vurdere Pydantic/TypeScript når noen trenger dem.
+
 ### Fase 5: publisering
 - [ ] Bestemme endelig URI-base (åpen beslutning, ADR 0004).
 - [ ] Avklare med Digdir hvordan høsting av begreper, kodeverk og modeller registreres.

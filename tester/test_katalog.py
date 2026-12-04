@@ -123,3 +123,23 @@ def test_assosiativ_relasjon_med_rolle(innhold, konfig):
     ttl = begreper_til_rdf(innhold, konfig).serialize(format="turtle")
     assert "AssociativeConceptRelation" in ttl
     assert '"leverer"@nb' in ttl
+
+
+def test_generert_json_schema_bruker_kodeverket(innhold, konfig, tmp_path):
+    """Kodelistene fylles fra kodeverket, og rotobjekttypen blir toppnivået (ADR 0010)."""
+    import json
+
+    from jsonschema import ValidationError, validate
+
+    from katalog.generer import generer
+
+    filer = generer(innhold, konfig, tmp_path)
+    assert {f["type"] for f in filer["fiskekort-logisk"]} == {"linkml", "json-schema", "sql", "excel", "shacl"}
+    skjema = json.loads((tmp_path / "fiskekort-logisk" / "fiskekort-logisk.schema.json").read_text(encoding="utf-8"))
+    assert skjema["$defs"]["Korttype"]["enum"] == ["D", "U", "S"]
+    soknad = {"soknadsdato": "2026-05-01", "soker": {"navn": "Kari", "fodselsdato": "1990-01-01"}, "onsket_korttype": "S"}
+    validate(soknad, skjema)
+    with pytest.raises(ValidationError):
+        validate({**soknad, "onsket_korttype": "X"}, skjema)
+    sql = (tmp_path / "fiskekort-logisk" / "fiskekort-logisk.sql").read_text(encoding="utf-8")
+    assert "CREATE TYPE \"Korttype\" AS ENUM ('D', 'U', 'S')" in sql

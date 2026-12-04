@@ -302,6 +302,14 @@
       }).join("");
   }
 
+  var BRUK = {
+    "linkml": "– kilden til de andre filene",
+    "json-schema": "– validere meldinger og API-er",
+    "sql": "– utgangspunkt for tabeller, eller for å sammenligne med en database",
+    "excel": "– fylle inn eksempeldata eller kartlegge felt, med nedtrekkslister for kodelister",
+    "shacl": "– validere data som RDF"
+  };
+
   var ELEMENTTYPE = { objekttype: "Objekttype", rotobjekttype: "Rotobjekttype", datatype: "Datatype", kodeliste: "Kodeliste" };
 
   function kardinalitet(eg) { return eg.min + ".." + (eg.max == null ? "*" : eg.max); }
@@ -334,6 +342,12 @@
         ["Versjon", esc(m.version)],
         ["URI", '<code class="uri">' + esc(m.uri) + "</code>"]
       ]) +
+      (m.nedlastinger && m.nedlastinger.length ? seksjon("Generert fra modellen",
+        '<p class="ds-paragraph svak">Laget med LinkML sine generatorer, med kodelistene fylt inn fra kodeverkene. Ikke en del av katalogen på data.norge.</p>' +
+        '<ul class="liste">' + m.nedlastinger.map(function (n) {
+          return '<li><a class="ds-link" href="' + esc(n.fil) + '" download>' + esc(n.tittel) + '</a> <span class="svak mono">' +
+            esc(n.fil.split("/").pop()) + '</span> <span class="svak">' + esc(BRUK[n.type] || "") + "</span></li>";
+        }).join("") + "</ul>") : "") +
       (m.nivaa === "konseptuell" ? seksjon("Oversikt", '<div id="konseptkart"></div>') : "") +
       (m.nivaa === "konseptuell" ? '<details class="seksjon"><summary>Vis elementene som liste</summary>' : "") +
       seksjon("Modellelementer", m.elementer.map(function (e) {
