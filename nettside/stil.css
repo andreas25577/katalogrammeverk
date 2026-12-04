@@ -102,3 +102,7 @@ table.ds-table td, table.ds-table th { vertical-align: top; }
 .kk-etikett rect { fill: var(--kr-flate); }
 .kk-etikett text { font-size: 13px; fill: var(--kr-tekst); }
 .kk-antall { font-size: 12px; fill: var(--kr-tekst-svak); font-family: var(--kr-font-mono); }
+
+/* Sammenleggbare seksjoner */
+details.seksjon > summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
+details.seksjon > summary:hover { color: var(--kr-aksent); }

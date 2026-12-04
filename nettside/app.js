@@ -342,12 +342,6 @@
         ["Versjon", esc(m.version)],
         ["URI", '<code class="uri">' + esc(m.uri) + "</code>"]
       ]) +
-      (m.nedlastinger && m.nedlastinger.length ? seksjon("Generert fra modellen",
-        '<p class="ds-paragraph svak">Laget med LinkML sine generatorer, med kodelistene fylt inn fra kodeverkene. Ikke en del av katalogen på data.norge.</p>' +
-        '<ul class="liste">' + m.nedlastinger.map(function (n) {
-          return '<li><a class="ds-link" href="' + esc(n.fil) + '" download>' + esc(n.tittel) + '</a> <span class="svak mono">' +
-            esc(n.fil.split("/").pop()) + '</span> <span class="svak">' + esc(BRUK[n.type] || "") + "</span></li>";
-        }).join("") + "</ul>") : "") +
       (m.nivaa === "konseptuell" ? seksjon("Oversikt", '<div id="konseptkart"></div>') : "") +
       (m.nivaa === "konseptuell" ? '<details class="seksjon"><summary>Vis elementene som liste</summary>' : "") +
       seksjon("Modellelementer", m.elementer.map(function (e) {
@@ -357,7 +351,14 @@
           (e.beskrivelse ? '<p class="ds-paragraph svak">' + esc(e.beskrivelse) + "</p>" : "") +
           (e.kodeverk ? '<p class="ds-paragraph">Verdier fra ' + lenke("kodeverk:" + e.kodeverk) + "</p>" : "") +
           egenskapTabell(m, e) + "</div>";
-      }).join("")) + (m.nivaa === "konseptuell" ? "</details>" : "");
+      }).join("")) + (m.nivaa === "konseptuell" ? "</details>" : "") +
+      (m.nedlastinger && m.nedlastinger.length ?
+        '<details class="seksjon"><summary>Filer generert fra modellen (JSON Schema, SQL, Excel, SHACL)</summary>' +
+        '<p class="ds-paragraph svak">Laget med LinkML sine generatorer, med kodelistene fylt inn fra kodeverkene. Ikke en del av katalogen på data.norge.</p>' +
+        '<ul class="liste">' + m.nedlastinger.map(function (n) {
+          return '<li><a class="ds-link" href="' + esc(n.fil) + '" download>' + esc(n.tittel) + '</a> <span class="svak mono">' +
+            esc(n.fil.split("/").pop()) + '</span> <span class="svak">' + esc(BRUK[n.type] || "") + "</span></li>";
+        }).join("") + "</ul></details>" : "");
     if (m.nivaa === "konseptuell") {
       KonseptKart.tegn(document.getElementById("konseptkart"), m, {
         begrep: begrep,
