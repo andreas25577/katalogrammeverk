@@ -1,0 +1,9 @@
+# Konfigurasjon for linkml-lint. Se docs/konvensjoner.md.
+extends: recommended
+rules:
+  # Beskrivelser anbefales, men skal ikke stoppe bygget.
+  recommended:
+    level: warning
+  # Klasser i PascalCase og egenskaper i snake_case (LinkML-standard).
+  standard_naming:
+    level: error

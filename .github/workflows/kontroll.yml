@@ -1,0 +1,23 @@
+# Kjører alle kontroller ved hver pull request og hver push.
+# En pull request kan ikke flettes hvis denne feiler (sett opp grenbeskyttelse på main).
+name: Kontroll
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Valider, kryssjekk, bygg og SHACL
+        run: python -m katalog alle
+      - name: Tester
+        run: python -m pytest -q

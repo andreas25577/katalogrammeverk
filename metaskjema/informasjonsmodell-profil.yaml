@@ -1,0 +1,63 @@
+# Profil for informasjonsmodeller (ModellDCAT-AP-NO)
+#
+# Informasjonsmodellene er selv LinkML-skjemaer (informasjonsmodeller/*.yaml).
+# Denne filen sier hvilke annotasjoner de skal ha, slik at de kan publiseres
+# etter ModellDCAT-AP-NO og kobles til begreper og kodeverk.
+# Reglene håndheves av katalog/kryssjekk.py. Se docs/konvensjoner.md.
+#
+# Spesifikasjon: docs/standarder/modelldcat-ap-no.md
+
+modell:
+  obligatoriske_felt: [name, title, description]
+  annotasjoner:
+    nivaa:
+      paakrevd: true
+      verdier: [konseptuell, logisk]
+      beskrivelse: Modellnivå. Logiske modeller realiserer en konseptuell modell.
+    realiserer:
+      paakrevd_naar: {nivaa: logisk}
+      beskrivelse: name til den konseptuelle modellen som realiseres.
+    begrep:
+      paakrevd: false
+      beskrivelse: Sentrale begreper for hele modellen (id-er, kommaseparert).
+
+klasse:
+  annotasjoner:
+    begrep:
+      paakrevd: true
+      beskrivelse: Id til begrepet klassen representerer (dct:subject).
+    realiserer:
+      paakrevd: false
+      beskrivelse: >-
+        Navnet på klassen i den konseptuelle modellen som denne klassen realiserer.
+        Bare i logiske modeller.
+    elementtype:
+      paakrevd: false
+      verdier: [objekttype, rotobjekttype, datatype]
+      standard: objekttype
+
+attributt:
+  annotasjoner:
+    begrep:
+      paakrevd_naar: {nivaa: logisk}
+      anbefalt: true
+      beskrivelse: Id til begrepet attributtet representerer.
+
+enum:
+  annotasjoner:
+    kodeverk:
+      paakrevd: true
+      beskrivelse: >-
+        Id til kodeverket i kodeverk/. Lovlige verdier hentes derfra ved bygging,
+        så enumen skal ikke ha egne permissible_values.
+
+# Typer i LinkML som blir enkeltyper i ModellDCAT-AP-NO
+enkeltyper:
+  string: http://www.w3.org/2001/XMLSchema#string
+  integer: http://www.w3.org/2001/XMLSchema#integer
+  decimal: http://www.w3.org/2001/XMLSchema#decimal
+  float: http://www.w3.org/2001/XMLSchema#double
+  boolean: http://www.w3.org/2001/XMLSchema#boolean
+  date: http://www.w3.org/2001/XMLSchema#date
+  datetime: http://www.w3.org/2001/XMLSchema#dateTime
+  uri: http://www.w3.org/2001/XMLSchema#anyURI

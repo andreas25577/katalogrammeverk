@@ -1,0 +1,53 @@
+# OPPDIKTET EKSEMPEL.
+# En konseptuell modell sier hvilke ting som finnes og hvordan de henger sammen,
+# uten tekniske detaljer.
+id: https://w3id.org/katalogrammeverk/eksempel/fiskekort-konseptuell
+name: fiskekort-konseptuell
+title: Fiskekort – konseptuell modell
+description: Hovedbegrepene i fiskekortordningen og sammenhengen mellom dem.
+version: 0.1.0
+license: CC-BY-4.0
+annotations:
+  nivaa: konseptuell
+  begrep: fiskekort
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_prefix: fiskekort-konseptuell
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Soker:
+    title: Søker
+    description: Personen som søker om fiskekort.
+    annotations:
+      begrep: soker
+    attributes:
+      soknader:
+        title: søknader
+        range: Soknad
+        multivalued: true
+
+  Soknad:
+    title: Søknad
+    description: Søknaden om fiskekort.
+    annotations:
+      begrep: soknad
+    attributes:
+      gjelder:
+        range: Fiskekort
+
+  Fiskekort:
+    description: Tillatelsen som utstedes.
+    annotations:
+      begrep: fiskekort
+    attributes:
+      gjelder_vann:
+        title: gjelder vann
+        range: Fiskevann
+        multivalued: true
+
+  Fiskevann:
+    annotations:
+      begrep: fiskevann

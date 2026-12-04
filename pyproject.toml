@@ -1,0 +1,10 @@
+[project]
+name = "katalogrammeverk"
+version = "0.1.0"
+description = "Rammeverk for begreps-, kodeverks- og informasjonsmodellkatalog etter Digdirs spesifikasjoner, modellert i LinkML"
+requires-python = ">=3.11"
+license = "MIT"
+
+[tool.pytest.ini_options]
+testpaths = ["tester"]
+pythonpath = ["."]

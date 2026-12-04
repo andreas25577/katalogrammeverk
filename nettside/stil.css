@@ -1,0 +1,89 @@
+/*
+ * Layout for katalogsiden. Bruker bare --kr-* variabler fra tema/tema.css,
+ * aldri farger eller fonter direkte. Komponenter (knapper, merker, tabeller)
+ * kommer fra ds-*-klassene i designsystemet.
+ */
+
+* { box-sizing: border-box; }
+html { font-family: var(--kr-font); }
+body { margin: 0; background: var(--kr-bakgrunn); color: var(--kr-tekst); min-height: 100vh; display: flex; flex-direction: column; }
+code, .mono { font-family: var(--kr-font-mono); font-size: 0.9em; }
+
+/* Topp */
+.topp { background: var(--kr-flate); border-bottom: 1px solid var(--kr-kant); position: sticky; top: 0; z-index: 10; }
+.topp-indre { max-width: 1200px; margin: 0 auto; padding: 0.75rem var(--kr-avstand); display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.topp-navn { font-weight: 600; font-size: 1.15rem; color: var(--kr-tekst); text-decoration: none; }
+.hovedmeny { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.hovedmeny a { padding: 0.4rem 0.7rem; border-radius: var(--kr-radius); color: var(--kr-tekst); text-decoration: none; }
+.hovedmeny a:hover { background: var(--kr-flate-hover); }
+.hovedmeny a[aria-current="page"] { background: var(--kr-aksent-tonet); font-weight: 600; }
+.sok { margin-left: auto; min-width: 16rem; flex: 0 1 22rem; }
+.sok .ds-input { width: 100%; }
+
+/* Hovedinnhold */
+.innhold { max-width: 1200px; width: 100%; margin: 0 auto; padding: 1.5rem var(--kr-avstand) 3rem; flex: 1; }
+.innhold:focus { outline: none; }
+.bunn { border-top: 1px solid var(--kr-kant); color: var(--kr-tekst-svak); }
+.bunn p { max-width: 1200px; margin: 0 auto; padding: 1rem var(--kr-avstand); }
+
+.ingress { color: var(--kr-tekst-svak); max-width: 70ch; }
+.brodsmuler { font-size: 0.9rem; margin-bottom: 0.75rem; color: var(--kr-tekst-svak); }
+.brodsmuler a { color: inherit; }
+.tittelrad { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.tittelrad h1 { margin: 0; }
+
+/* Rutenett og kort */
+.rutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.to-kolonner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
+@media (max-width: 860px) { .to-kolonner { grid-template-columns: 1fr; } .sok { margin-left: 0; flex-basis: 100%; } }
+.kort-lenke { text-decoration: none; color: inherit; display: block; }
+.kort-lenke:hover .ds-card { background: var(--kr-flate-hover); }
+.tall { font-size: 2rem; font-weight: 600; line-height: 1.1; }
+
+/* Lister */
+.liste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--kr-kant); }
+.liste > li { border-bottom: 1px solid var(--kr-kant); padding: 0.75rem 0.25rem; }
+.liste > li > a { font-weight: 600; }
+.liste .forklaring { color: var(--kr-tekst-svak); margin: 0.2rem 0 0; }
+.innrykk-1 { padding-left: 1.5rem !important; }
+.innrykk-2 { padding-left: 3rem !important; }
+.innrykk-3 { padding-left: 4.5rem !important; }
+
+/* Filter */
+.filter { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin: 1rem 0; }
+.filter label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.filter select, .filter input { min-width: 12rem; }
+
+/* Faktaboks og felt */
+.fakta { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 1rem 0; }
+.fakta dt { color: var(--kr-tekst-svak); }
+.fakta dd { margin: 0; }
+.seksjon { margin-top: 2rem; }
+.seksjon > h2 { margin-bottom: 0.5rem; }
+.svak { color: var(--kr-tekst-svak); }
+.uri { word-break: break-all; }
+
+/* Typemerker med fast farge per type */
+.typemerke { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.4rem; vertical-align: middle; }
+.typemerke.begrep { background: var(--kr-farge-begrep); }
+.typemerke.kodeverk, .typemerke.kode { background: var(--kr-farge-kodeverk); }
+.typemerke.modell { background: var(--kr-farge-modell); }
+.typemerke.element, .typemerke.egenskap { background: var(--kr-farge-element); }
+
+/* Graf */
+.graf-ramme { border: 1px solid var(--kr-kant); border-radius: var(--kr-radius); background: var(--kr-flate); position: relative; overflow: hidden; }
+.graf-ramme svg { display: block; width: 100%; height: 640px; cursor: grab; touch-action: none; }
+.graf-ramme.liten svg { height: 320px; }
+.graf-ramme svg:active { cursor: grabbing; }
+.graf-forklaring { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; margin: 0.5rem 0; }
+.graf-forklaring label { display: flex; align-items: center; gap: 0.35rem; }
+.graf-hjelp { position: absolute; right: 0.5rem; bottom: 0.4rem; font-size: 0.8rem; color: var(--kr-tekst-svak); }
+.node text { font-size: 11px; fill: var(--kr-tekst); pointer-events: none; }
+.node circle { stroke: var(--kr-flate); stroke-width: 1.5px; cursor: pointer; }
+.node.valgt circle { stroke: var(--kr-tekst); stroke-width: 3px; }
+.kant { stroke: var(--kr-kant-sterk); stroke-opacity: 0.7; }
+.kant.realiserer { stroke-dasharray: 4 3; }
+.dempet { opacity: 0.15; }
+
+.tabell-ramme { overflow-x: auto; }
+table.ds-table td, table.ds-table th { vertical-align: top; }

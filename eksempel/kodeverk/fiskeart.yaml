@@ -1,0 +1,26 @@
+# OPPDIKTET EKSEMPEL. Forenklet; ikke en faglig korrekt artsinndeling.
+id: fiskeart
+type: klassifikasjon
+tittel:
+  nb: Fiskeart
+  en: Fish species
+beskrivelse:
+  nb: Klassifikasjon av fiskearter i to nivåer, familie og art.
+dekker_begrep: fiskeart
+koder:
+  - kode: "10"
+    tekst: {nb: laksefisker}
+  - kode: "11"
+    tekst: {nb: laks, en: salmon}
+    overordnet: "10"
+  - kode: "12"
+    tekst: {nb: ørret, en: trout}
+    overordnet: "10"
+  - kode: "13"
+    tekst: {nb: røye, en: arctic char}
+    overordnet: "10"
+  - kode: "20"
+    tekst: {nb: abborfisker}
+  - kode: "21"
+    tekst: {nb: abbor, en: perch}
+    overordnet: "20"

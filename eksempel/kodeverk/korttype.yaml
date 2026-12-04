@@ -1,0 +1,18 @@
+# OPPDIKTET EKSEMPEL.
+id: korttype
+type: kodeliste
+tittel:
+  nb: Korttype
+  en: Licence type
+beskrivelse:
+  nb: Lovlige typer fiskekort.
+dekker_begrep: korttype
+koder:
+  - kode: "D"
+    tekst: {nb: dagskort, en: day licence}
+    begrep: dagskort
+  - kode: "U"
+    tekst: {nb: ukekort, en: week licence}
+  - kode: "S"
+    tekst: {nb: sesongkort, en: season licence}
+    begrep: sesongkort

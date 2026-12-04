@@ -1,0 +1,93 @@
+"""Tester for katalogrammeverket. Kjør med `make test` eller `python -m pytest`.
+
+Hver kontroll i kryssjekk.py bør ha minst én test som viser at den slår til.
+"""
+
+from __future__ import annotations
+
+import copy
+import shutil
+from pathlib import Path
+
+import pytest
+import yaml
+
+from katalog.__main__ import main
+from katalog.innhold import last_innhold
+from katalog.konfig import ROT, last_konfig
+from katalog.kryssjekk import kryssjekk
+from katalog.rdf import begreper_til_rdf
+
+
+@pytest.fixture(scope="module")
+def konfig():
+    return last_konfig()
+
+
+@pytest.fixture(scope="module")
+def innhold(konfig):
+    return last_innhold(konfig)
+
+
+def _feil(funn, tekst):
+    return [f for f in funn if f.niva == "feil" and tekst in f.melding]
+
+
+def test_eksempelet_er_gyldig_hele_veien():
+    """Hele pipelinen, inkludert SHACL, skal gå uten feil på eksempelinnholdet."""
+    assert main(["alle"]) == 0
+
+
+def test_kryssjekk_finner_ukjent_begrep(innhold):
+    i = copy.deepcopy(innhold)
+    i.begrepssamlinger[0]["begreper"][1]["overordnet"] = ["finnes-ikke"]
+    assert _feil(kryssjekk(i), "overordnet 'finnes-ikke' finnes ikke")
+
+
+def test_kryssjekk_finner_duplikat_id(innhold):
+    i = copy.deepcopy(innhold)
+    i.begrepssamlinger[0]["begreper"].append(copy.deepcopy(i.begrepssamlinger[0]["begreper"][0]))
+    assert _feil(kryssjekk(i), "finnes 2 ganger")
+
+
+def test_kryssjekk_krever_realiserer_i_logisk_modell(innhold):
+    i = copy.deepcopy(innhold)
+    logisk = next(m for m in i.modeller if m["nivaa"] == "logisk")
+    logisk["realiserer"] = None
+    assert _feil(kryssjekk(i), "mangler annotasjonen realiserer")
+
+
+def test_kryssjekk_finner_ukjent_kodeverk(innhold):
+    i = copy.deepcopy(innhold)
+    logisk = next(m for m in i.modeller if m["nivaa"] == "logisk")
+    kodeliste = next(e for e in logisk["elementer"] if e["type"] == "kodeliste")
+    kodeliste["kodeverk"] = "finnes-ikke"
+    assert _feil(kryssjekk(i), "kodeverk 'finnes-ikke' finnes ikke")
+
+
+def test_overordnet_bare_i_klassifikasjon(innhold):
+    i = copy.deepcopy(innhold)
+    kodeliste = next(k for k in i.kodeverk if k["type"] == "kodeliste")
+    kodeliste["koder"][1]["overordnet"] = kodeliste["koder"][0]["kode"]
+    assert _feil(kryssjekk(i), "er ikke en klassifikasjon")
+
+
+def test_uri_kommer_fra_konfig(innhold, konfig):
+    """Bytte av base_uri skal slå gjennom overalt (se ADR 0004)."""
+    k = copy.deepcopy(konfig)
+    k.base_uri = "https://eksempel.test/ny/"
+    ttl = begreper_til_rdf(innhold, k).serialize(format="turtle")
+    assert "https://eksempel.test/ny/begrep/person" in ttl
+    assert konfig.base_uri not in ttl
+
+
+def test_metaskjema_avviser_manglende_nynorsk(tmp_path):
+    """SKOS-AP-NO krever anbefalt term på både nb og nn; det skal fanges allerede i steg 1."""
+    from katalog.valider import _valider_data
+
+    data = yaml.safe_load((ROT / "eksempel/begreper/fiskekort.yaml").read_text(encoding="utf-8"))
+    del data["begreper"][0]["anbefalt_term"]["nn"]
+    sti = tmp_path / "feil.yaml"
+    sti.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    funn = _valider_data(sti, ROT / "metaskjema/begrep.yaml", "Begrepssamling")
+    assert any("nn" in f.melding for f in funn)

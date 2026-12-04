@@ -1,0 +1,31 @@
+# Konfigurasjon for katalogen.
+# Dette er den ENESTE filen som skal endres når rammeverket tas i bruk i en ny virksomhet.
+
+katalog:
+  navn: Eksempelkatalog
+  beskrivelse: >-
+    Oppdiktet eksempelinnhold for å vise og teste rammeverket.
+    Innholdet beskriver en tenkt fiskekortordning og har ingen tilknytning til virkelige virksomheter.
+
+  # MIDLERTIDIG. Endelig URI-base er ikke bestemt (se docs/beslutninger/0004-uri-base.md).
+  # Alle URI-er i genererte filer lages fra denne verdien, så den kan byttes på ett sted.
+  # Avslutt med /.
+  base_uri: https://andreas25577.github.io/katalogrammeverk/id/
+
+  utgiver:
+    navn: Eksempeletaten
+    # URI i Felles organisasjonskatalog. 999999999 er et fiktivt organisasjonsnummer.
+    uri: https://organization-catalog.fellesdatakatalog.digdir.no/organizations/999999999
+  kontaktpunkt:
+    epost: post@eksempeletaten.example
+    navn: Eksempeletaten, seksjon for informasjonsforvaltning
+
+# Mappen med innholdet (begreper/, kodeverk/, informasjonsmodeller/).
+# I rammeverk-repoet er dette eksempel/. I en virksomhets repo settes den til egen mappe.
+innhold: eksempel
+
+# Visuelt tema for nettsiden (mappe under nettside/tema/).
+tema: smudi
+
+# Språk som vises først på nettsiden.
+sprak: nb

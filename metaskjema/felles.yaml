@@ -1,0 +1,60 @@
+id: https://w3id.org/katalogrammeverk/metaskjema/felles
+name: felles
+title: Felles typer for metaskjemaene
+description: >-
+  Typer som deles av metaskjemaene for begreper, kodeverk og informasjonsmodeller.
+  Endringer her påvirker alle kataloger. Se docs/konvensjoner.md.
+license: MIT
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  kr: https://w3id.org/katalogrammeverk/metaskjema/
+default_prefix: kr
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Tekst:
+    description: >-
+      Flerspråklig tekst. Bokmål (nb) skal alltid være med; nynorsk (nn) og engelsk (en) er valgfrie.
+    attributes:
+      nb:
+        required: true
+      nn: {}
+      en: {}
+
+  Term:
+    description: >-
+      Anbefalt term. SKOS-AP-NO-Begrep krever både bokmål (nb) og nynorsk (nn).
+    attributes:
+      nb:
+        required: true
+      nn:
+        required: true
+      en: {}
+
+  Tekstliste:
+    description: Flerspråklige lister, for eksempel tillatte termer.
+    attributes:
+      nb:
+        multivalued: true
+      nn:
+        multivalued: true
+      en:
+        multivalued: true
+
+slots:
+  id:
+    identifier: true
+    description: >-
+      Lokal identifikator. Små bokstaver, tall og bindestrek. æ/ø/å skrives ae/o/a.
+      Den varige URI-en lages av base_uri i konfig.yaml + type + id.
+    pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+  tittel:
+    range: Tekst
+    required: true
+    inlined: true
+  beskrivelse:
+    range: Tekst
+    inlined: true

@@ -1,0 +1,141 @@
+id: https://w3id.org/katalogrammeverk/metaskjema/begrep
+name: begrep
+title: Metaskjema for begreper (SKOS-AP-NO-Begrep)
+description: >-
+  Beskriver hvordan en begrepssamling skal se ut i innholdsmappen (begreper/*.yaml).
+  Hver klasse og egenskap er knyttet til SKOS-AP-NO-Begrep v2 med slot_uri/class_uri.
+  Generatoren i katalog/rdf_begrep.py lager Turtle fra dette.
+  Spesifikasjon: docs/standarder/skos-ap-no-begrep.md
+license: MIT
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  kr: https://w3id.org/katalogrammeverk/metaskjema/
+  skos: http://www.w3.org/2004/02/skos/core#
+  skosno: https://data.norge.no/vocabulary/skosno#
+  dct: http://purl.org/dc/terms/
+  euvoc: http://publications.europa.eu/ontology/euvoc#
+  xkos: http://rdf-vocabulary.ddialliance.org/xkos#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+default_prefix: kr
+default_range: string
+imports:
+  - linkml:types
+  - felles
+
+classes:
+  Begrepssamling:
+    tree_root: true
+    class_uri: skos:Collection
+    description: En fil i begreper/ er én begrepssamling.
+    slots: [id, tittel, beskrivelse]
+    attributes:
+      begreper:
+        range: Begrep
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  Begrep:
+    class_uri: skos:Concept
+    slots: [id]
+    attributes:
+      anbefalt_term:
+        slot_uri: skos:prefLabel
+        range: Term
+        inlined: true
+        required: true
+      tillatt_term:
+        slot_uri: skos:altLabel
+        range: Tekstliste
+        inlined: true
+      fraraadet_term:
+        slot_uri: skos:hiddenLabel
+        range: Tekstliste
+        inlined: true
+      definisjon:
+        slot_uri: euvoc:xlDefinition
+        range: Definisjon
+        inlined: true
+        required: true
+      merknad:
+        slot_uri: skos:scopeNote
+        range: Tekst
+        inlined: true
+      eksempel:
+        slot_uri: skos:example
+        range: Tekst
+        inlined: true
+      fagomraade:
+        slot_uri: dct:subject
+        multivalued: true
+        description: Fagområde som fritekst.
+      status:
+        slot_uri: euvoc:status
+        range: Begrepsstatus
+        description: >-
+          Begrepets status. Hvordan status endres og godkjennes er IKKE bestemt
+          (se docs/beslutninger/0005-status-uten-arbeidsflyt.md).
+      begrepseier:
+        slot_uri: kr:begrepseier
+        description: >-
+          Intern eier av begrepet (enhet eller rolle). Utvidelse av SKOS-AP-NO;
+          ansvarlig virksomhet (dct:publisher) settes fra konfig.yaml.
+      gyldig_fra:
+        slot_uri: euvoc:startDate
+        range: date
+      gyldig_til:
+        slot_uri: euvoc:endDate
+        range: date
+      overordnet:
+        slot_uri: skosno:hasGenericConcept
+        description: Generisk overbegrep (id). Underbegreper utledes.
+        multivalued: true
+      del_av:
+        slot_uri: skosno:hasComprehensiveConcept
+        description: Partitivt helhetsbegrep (id).
+        multivalued: true
+      relatert:
+        slot_uri: skos:related
+        description: Assosiativt relaterte begreper (id).
+        multivalued: true
+      erstatter:
+        slot_uri: dct:replaces
+        multivalued: true
+
+  Definisjon:
+    class_uri: euvoc:XlNote
+    attributes:
+      tekst:
+        slot_uri: rdf:value
+        range: Tekst
+        inlined: true
+        required: true
+      forhold_til_kilde:
+        slot_uri: skosno:relationshipWithSource
+        range: ForholdTilKilde
+      kilde:
+        slot_uri: dct:source
+        multivalued: true
+        description: Kilde som tekst eller URL.
+
+enums:
+  Begrepsstatus:
+    description: Koblet til EUs vokabular concept-status. Verifiser verdiene før produksjon.
+    permissible_values:
+      kandidat:
+        meaning: http://publications.europa.eu/resource/authority/concept-status/CANDIDATE
+      gjeldende:
+        meaning: http://publications.europa.eu/resource/authority/concept-status/CURRENT
+      foreldet:
+        meaning: http://publications.europa.eu/resource/authority/concept-status/DEPRECATED
+      tilbaketrukket:
+        meaning: http://publications.europa.eu/resource/authority/concept-status/RETIRED
+  ForholdTilKilde:
+    permissible_values:
+      egendefinert:
+        meaning: https://data.norge.no/vocabulary/relationship-with-source-type#self-composed
+      basert_paa_kilde:
+        meaning: https://data.norge.no/vocabulary/relationship-with-source-type#derived-from-source
+      sitat_fra_kilde:
+        meaning: https://data.norge.no/vocabulary/relationship-with-source-type#direct-from-source

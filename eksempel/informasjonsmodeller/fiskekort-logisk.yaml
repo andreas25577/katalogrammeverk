@@ -1,0 +1,150 @@
+# OPPDIKTET EKSEMPEL.
+# En logisk modell legger til attributter, datatyper og kodeverk, og sier hvilke
+# elementer i den konseptuelle modellen den realiserer.
+id: https://w3id.org/katalogrammeverk/eksempel/fiskekort-logisk
+name: fiskekort-logisk
+title: Fiskekort – logisk modell
+description: Opplysningene som trengs for å behandle en søknad om fiskekort.
+version: 0.1.0
+license: CC-BY-4.0
+annotations:
+  nivaa: logisk
+  realiserer: fiskekort-konseptuell
+  begrep: fiskekort, soknad
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_prefix: fiskekort-logisk
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Soknad:
+    title: Søknad
+    description: En søknad om fiskekort.
+    annotations:
+      begrep: soknad
+      realiserer: Soknad
+      elementtype: rotobjekttype
+    attributes:
+      soknadsdato:
+        title: søknadsdato
+        range: date
+        required: true
+        annotations:
+          begrep: soknad
+      soker:
+        title: søker
+        range: Soker
+        required: true
+        inlined: true
+      onsket_korttype:
+        title: ønsket korttype
+        range: Korttype
+        required: true
+        annotations:
+          begrep: korttype
+      onsket_vann:
+        title: ønsket fiskevann
+        range: Fiskevann
+        multivalued: true
+      art_som_onskes_fisket:
+        title: art som ønskes fisket
+        range: Fiskeart
+        multivalued: true
+        annotations:
+          begrep: fiskeart
+
+  Soker:
+    title: Søker
+    annotations:
+      begrep: soker
+      realiserer: Soker
+    attributes:
+      navn:
+        range: string
+        required: true
+        annotations:
+          begrep: person
+      fodselsdato:
+        title: fødselsdato
+        range: date
+        required: true
+        annotations:
+          begrep: fodselsdato
+      epost:
+        title: e-post
+        range: string
+        pattern: "^[^@]+@[^@]+$"
+        annotations:
+          begrep: person
+
+  Fiskevann:
+    annotations:
+      begrep: fiskevann
+      realiserer: Fiskevann
+    attributes:
+      vann_id:
+        title: vann-id
+        range: string
+        identifier: true
+        annotations:
+          begrep: fiskevann
+      navn:
+        range: string
+        annotations:
+          begrep: fiskevann
+
+  Gyldighetsperiode:
+    description: Tidsrommet et fiskekort gjelder for.
+    annotations:
+      begrep: gyldighetsperiode
+      elementtype: datatype
+    attributes:
+      fra_og_med:
+        title: fra og med
+        range: date
+        required: true
+        annotations:
+          begrep: gyldighetsperiode
+      til_og_med:
+        title: til og med
+        range: date
+        annotations:
+          begrep: gyldighetsperiode
+
+  Fiskekort:
+    annotations:
+      begrep: fiskekort
+      realiserer: Fiskekort
+    attributes:
+      kortnummer:
+        range: string
+        identifier: true
+        annotations:
+          begrep: fiskekort
+      korttype:
+        range: Korttype
+        required: true
+        annotations:
+          begrep: korttype
+      gyldighet:
+        range: Gyldighetsperiode
+        required: true
+        inlined: true
+        annotations:
+          begrep: gyldighetsperiode
+      gjelder_vann:
+        title: gjelder vann
+        range: Fiskevann
+        multivalued: true
+        annotations:
+          begrep: fiskevann
+
+enums:
+  Korttype:
+    annotations:
+      kodeverk: korttype
+  Fiskeart:
+    annotations:
+      kodeverk: fiskeart

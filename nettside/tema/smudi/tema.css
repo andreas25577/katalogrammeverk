@@ -1,0 +1,37 @@
+/*
+ * Tema: Smudi (UDIs designsystem, bygget på Digdirs Designsystemet).
+ *
+ * smudi.css og assets/ er kopiert fra npm-pakken @smudi/designsystem (MIT-lisens),
+ * se LISENS-SMUDI.md. Ikke rediger smudi.css; oppdater ved å hente ny versjon.
+ *
+ * Denne filen er det ENESTE stedet nettsiden kobles til et designsystem.
+ * stil.css og app.js bruker bare --kr-* variablene under og ds-*-klassene.
+ * Et annet tema må levere de samme variablene og Designsystemet-klassene.
+ */
+@import url("./smudi.css");
+
+:root {
+  --kr-font: var(--ds-font-family, Inter, system-ui, sans-serif);
+  --kr-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --kr-bakgrunn: var(--ds-color-neutral-background-default);
+  --kr-bakgrunn-tonet: var(--ds-color-neutral-background-tinted);
+  --kr-flate: var(--ds-color-neutral-surface-default);
+  --kr-flate-hover: var(--ds-color-neutral-surface-hover);
+  --kr-tekst: var(--ds-color-neutral-text-default);
+  --kr-tekst-svak: var(--ds-color-neutral-text-subtle);
+  --kr-kant: var(--ds-color-neutral-border-subtle);
+  --kr-kant-sterk: var(--ds-color-neutral-border-default);
+  --kr-aksent: var(--ds-color-primary-base-default);
+  --kr-aksent-tekst: var(--ds-color-primary-base-contrast-default);
+  --kr-aksent-tonet: var(--ds-color-primary-surface-tinted);
+
+  /* Farger for de fire hovedtypene, brukt i graf og merker. */
+  --kr-farge-begrep: var(--ds-color-primary-base-default);
+  --kr-farge-kodeverk: var(--ds-color-data1-base-default);
+  --kr-farge-modell: var(--ds-color-data2-base-default);
+  --kr-farge-element: var(--ds-color-data5-base-default);
+
+  --kr-radius: var(--ds-border-radius-md);
+  --kr-avstand: var(--ds-size-4, 1rem);
+}

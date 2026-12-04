@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nb" data-color-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog</title>
+  <link rel="icon" href="data:,">
+  <!-- Temaet (designsystemet) lastes først; stil.css bruker bare --kr-* variabler fra det. -->
+  <link rel="stylesheet" href="tema/tema.css">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <a class="ds-skip-link" href="#innhold">Hopp til innholdet</a>
+  <header class="topp">
+    <div class="topp-indre">
+      <a class="topp-navn" href="#/" id="katalognavn">Katalog</a>
+      <nav aria-label="Hovedmeny" class="hovedmeny">
+        <a href="#/begreper" data-meny="begre">Begreper</a>
+        <a href="#/kodeverk" data-meny="kodev">Kodeverk</a>
+        <a href="#/modeller" data-meny="model">Informasjonsmodeller</a>
+        <a href="#/sammenhenger" data-meny="samme">Sammenhenger</a>
+      </nav>
+      <form class="sok" role="search" id="sokeskjema">
+        <label class="ds-sr-only" for="sokefelt">Søk i katalogen</label>
+        <input class="ds-input" type="search" id="sokefelt" placeholder="Søk i begreper, kodeverk og modeller" autocomplete="off">
+      </form>
+    </div>
+  </header>
+  <main id="innhold" tabindex="-1" class="innhold">
+    <p class="ds-paragraph">Laster katalogen …</p>
+  </main>
+  <footer class="bunn">
+    <p class="ds-paragraph" data-size="sm" id="bunntekst"></p>
+  </footer>
+  <script src="graf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

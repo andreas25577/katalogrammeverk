@@ -1,0 +1,77 @@
+id: https://w3id.org/katalogrammeverk/metaskjema/kodeverk
+name: kodeverk
+title: Metaskjema for kodeverk (XKOS-AP-NO)
+description: >-
+  Beskriver hvordan et kodeverk skal se ut i innholdsmappen (kodeverk/*.yaml).
+  Et kodeverk er enten en klassifikasjon (hierarkisk, uttømmende, gjensidig utelukkende)
+  eller en kodeliste (gjerne flat). Hver kode bør peke på begrepet den representerer.
+  Spesifikasjon: docs/standarder/xkos-ap-no.md
+license: MIT
+version: 0.1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  kr: https://w3id.org/katalogrammeverk/metaskjema/
+  skos: http://www.w3.org/2004/02/skos/core#
+  dct: http://purl.org/dc/terms/
+  xkos: http://rdf-vocabulary.ddialliance.org/xkos#
+default_prefix: kr
+default_range: string
+imports:
+  - linkml:types
+  - felles
+
+classes:
+  Kodeverk:
+    tree_root: true
+    class_uri: skos:ConceptScheme
+    slots: [id, tittel, beskrivelse]
+    attributes:
+      type:
+        range: Kodeverkstype
+        required: true
+      dekker_begrep:
+        slot_uri: xkos:covers
+        description: Id til begrepet kodeverket deler opp (f.eks. sivilstand).
+      versjon:
+        slot_uri: dct:hasVersion
+      koder:
+        range: Kode
+        multivalued: true
+        inlined_as_list: true
+        required: true
+
+  Kode:
+    class_uri: skos:Concept
+    description: Kalles kategori i XKOS-AP-NO og kodeelement i ModellDCAT-AP-NO.
+    attributes:
+      kode:
+        slot_uri: skos:notation
+        identifier: true
+        description: Koden slik den lagres i systemer. Unik innen kodeverket.
+      tekst:
+        slot_uri: skos:prefLabel
+        range: Tekst
+        inlined: true
+        required: true
+      begrep:
+        slot_uri: dct:subject
+        description: Id til begrepet koden representerer.
+      overordnet:
+        slot_uri: skos:broader
+        description: Koden til overordnet kode (bare for klassifikasjoner).
+      merknad:
+        slot_uri: skos:scopeNote
+        range: Tekst
+        inlined: true
+      gyldig_fra:
+        range: date
+      gyldig_til:
+        range: date
+
+enums:
+  Kodeverkstype:
+    permissible_values:
+      klassifikasjon:
+        description: Hierarkisk, uttømmende og gjensidig utelukkende.
+      kodeliste:
+        description: Et sett lovlige verdier, gjerne flatt.

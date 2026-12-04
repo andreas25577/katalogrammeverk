@@ -1,0 +1,100 @@
+# OPPDIKTET EKSEMPEL. Brukes til å vise og teste rammeverket.
+id: fiskekort
+tittel:
+  nb: Begreper for fiskekortordningen
+  en: Concepts for the fishing licence scheme
+beskrivelse:
+  nb: Begreper som trengs for å søke om og utstede fiskekort i den tenkte fiskekortordningen.
+begreper:
+  - id: person
+    anbefalt_term: {nb: person, nn: person, en: person}
+    definisjon:
+      tekst: {nb: menneske som kan ha rettigheter og plikter}
+      forhold_til_kilde: egendefinert
+    status: gjeldende
+    begrepseier: Seksjon for fellesbegreper
+
+  - id: soker
+    anbefalt_term: {nb: søker, nn: søkjar, en: applicant}
+    definisjon:
+      tekst: {nb: person som har levert søknad om fiskekort}
+      forhold_til_kilde: egendefinert
+    overordnet: [person]
+    status: gjeldende
+    begrepseier: Seksjon for fiskekort
+
+  - id: soknad
+    anbefalt_term: {nb: søknad, nn: søknad, en: application}
+    tillatt_term: {nb: [fiskekortsøknad]}
+    definisjon:
+      tekst: {nb: henvendelse der en søker ber om å få utstedt fiskekort}
+      forhold_til_kilde: egendefinert
+    relatert: [soker, fiskekort]
+    status: gjeldende
+    begrepseier: Seksjon for fiskekort
+
+  - id: fiskekort
+    anbefalt_term: {nb: fiskekort, nn: fiskekort, en: fishing licence}
+    definisjon:
+      tekst: {nb: tillatelse til å fiske i bestemte fiskevann i en avgrenset periode}
+      forhold_til_kilde: egendefinert
+    merknad: {nb: Fiskekortet er personlig og kan ikke overdras.}
+    relatert: [fiskevann, korttype]
+    status: gjeldende
+    begrepseier: Seksjon for fiskekort
+
+  - id: korttype
+    anbefalt_term: {nb: korttype, nn: korttype, en: licence type}
+    definisjon:
+      tekst: {nb: inndeling av fiskekort etter hvor lenge de gjelder}
+      forhold_til_kilde: egendefinert
+    status: gjeldende
+    begrepseier: Seksjon for fiskekort
+
+  - id: dagskort
+    anbefalt_term: {nb: dagskort, nn: dagskort, en: day licence}
+    definisjon:
+      tekst: {nb: fiskekort som gjelder i ett døgn}
+      forhold_til_kilde: egendefinert
+    overordnet: [fiskekort]
+    status: gjeldende
+
+  - id: sesongkort
+    anbefalt_term: {nb: sesongkort, nn: sesongkort, en: season licence}
+    definisjon:
+      tekst: {nb: fiskekort som gjelder for hele fiskesesongen}
+      forhold_til_kilde: egendefinert
+    overordnet: [fiskekort]
+    status: gjeldende
+
+  - id: fiskevann
+    anbefalt_term: {nb: fiskevann, nn: fiskevatn, en: fishing water}
+    tillatt_term: {nb: [vann]}
+    definisjon:
+      tekst: {nb: innsjø eller elvestrekning der det er lov å fiske med gyldig fiskekort}
+      forhold_til_kilde: egendefinert
+    status: gjeldende
+
+  - id: fiskeart
+    anbefalt_term: {nb: fiskeart, nn: fiskeart, en: fish species}
+    definisjon:
+      tekst: {nb: art av fisk som det kan fiskes etter}
+      forhold_til_kilde: egendefinert
+    status: kandidat
+    begrepseier: Seksjon for fiskekort
+
+  - id: gyldighetsperiode
+    anbefalt_term: {nb: gyldighetsperiode, nn: gyldigheitsperiode, en: period of validity}
+    definisjon:
+      tekst: {nb: tidsrom et fiskekort gjelder for}
+      forhold_til_kilde: egendefinert
+    del_av: [fiskekort]
+    status: gjeldende
+
+  - id: fodselsdato
+    anbefalt_term: {nb: fødselsdato, nn: fødselsdato, en: date of birth}
+    definisjon:
+      tekst: {nb: dato en person ble født}
+      forhold_til_kilde: egendefinert
+    status: gjeldende
+    begrepseier: Seksjon for fellesbegreper

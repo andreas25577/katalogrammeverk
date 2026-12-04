@@ -1,0 +1,6 @@
+# Låste hovedversjoner. Oppdater bevisst og kjør `make alle` etterpå.
+linkml>=1.9,<2
+pyshacl>=0.26,<1
+rdflib>=7,<8
+pyyaml>=6
+pytest>=8
